@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "Лабораторная работа 7";
+}
+
+<h1 style="margin-top: 0; margin-bottom: 20px;">@ViewData["Text"]</h1>
+
+<h2 style="margin-top: 0; margin-bottom: 15px;">Никому не нужный список:</h2>
+<ol type="A" class="mb-4" style="font-size: 1.1rem; color: #495057;">
+    <li>Какой-то элемент А (сделан чисто для галочки)</li>
+    <li>Какой-то элемент B (никто не знает, зачем он тут)</li>
+    <li class="text-muted fst-italic">Элемент C, которого не было в задании, но пусть будет для красоты</li>
+</ol>
+
+<hr class="my-4" />
+
+<h2 style="margin-bottom: 20px;">Форма</h2>
+
+<div class="shadow-sm p-4 bg-white rounded mb-5" style="border: 1px solid #eaeaea;">
+    <form method="post">
+
+        <div class="row mb-4">
+            <div class="col-md-10 offset-md-1">
+                <h5 class="mb-3 text-secondary">Дополнительные опции:</h5>
+                <div class="form-check form-check-inline custom-checkbox">
+                    <input class="form-check-input" type="checkbox" name="chk1" id="chk1" value="on">
+                    <label class="form-check-label" for="chk1">🎁 Подарочная упаковка</label>
+                </div>
+                <div class="form-check form-check-inline custom-checkbox">
+                    <input class="form-check-input" type="checkbox" name="chk2" id="chk2" value="on">
+                    <label class="form-check-label" for="chk2">⚡ Срочная доставка</label>
+                </div>
+
+                <div class="form-check form-check-inline custom-checkbox mt-3" style="border: 2px dashed #0dcaf0; padding: 10px; border-radius: 8px; background-color: #f0f8ff; width: 100%;">
+                    <input class="form-check-input" type="checkbox" name="isFedorCool" id="isFedorCool" value="yes" required
+                           oninvalid="this.setCustomValidity('А ну-ка быстро нажал! Это обязательный пункт! ')"
+                           onchange="this.setCustomValidity('')">
+                    <label class="form-check-label" for="isFedorCool" style="font-weight: bold; color: #0d6efd;">
+                        ⭐ Фёдор Сергеевич красавчик? (Обязательно)
+                    </label>
+                </div>
+
+                <h5 class="mb-3 mt-4 text-secondary">Способ доставки:</h5>
+                <div class="form-check form-check-inline custom-radio">
+                    <input class="form-check-input" type="radio" name="radio" id="radio1" value="1" checked>
+                    <label class="form-check-label" for="radio1">🚚 Курьером</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                    <input class="form-check-input" type="radio" name="radio" id="radio2" value="2">
+                    <label class="form-check-label" for="radio2">🏪 Самовывоз</label>
+                </div>
+                <div class="form-check form-check-inline custom-radio">
+                    <input class="form-check-input" type="radio" name="radio" id="radio3" value="3">
+                    <label class="form-check-label" for="radio3">📦 Почтой России(не рекомендуемо, но пусть будет)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4 align-items-center">
+            <label for="login" class="col-md-2 col-form-label text-md-end fw-bold">Ваше имя:</label>
+            <div class="col-md-8">
+                <div class="input-group modern-input">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control" id="login" name="login" placeholder="Как к вам обращаться?" required
+                           oninvalid="this.setCustomValidity('Пожалуйста, введите ваше имя!')"
+                           onchange="this.setCustomValidity('')">
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4 align-items-center">
+            <label for="password" class="col-md-2 col-form-label text-md-end fw-bold">Ваш телефон:</label>
+            <div class="col-md-8">
+                <div class="input-group modern-input">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="text" class="form-control" id="password" name="password" placeholder="+375 (__) ___-__-__" required
+                           oninvalid="this.setCustomValidity('Пожалуйста, введите ваш номер телефона!')"
+                           onchange="this.setCustomValidity('')">
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4 align-items-center">
+            <label class="col-md-2 col-form-label text-md-end fw-bold">Город:</label>
+            <div class="col-md-8">
+                <div class="input-group modern-input">
+                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                    <select name="selectedValue" class="form-select modern-select" asp-items="@(ViewData["Lst"] as SelectList)"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <button type="submit" class="btn btn-gradient btn-lg w-100 text-white shadow">
+                    <i class="fas fa-paper-plane me-2"></i> Оформить заказ
+                </button>
+            </div>
+        </div>
+
+    </form>
+    <div class="qa-warning mt-4 p-3 rounded">
+        <div class="d-flex">
+            <div class="me-3">
+                <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+            </div>
+            <div>
+                <h6 class="fw-bold mb-1 text-dark">Отчет о качестве продукта</h6>
+                <p class="mb-0 text-muted" style="font-size: 0.95rem;">
+                    На полноценное тестирование бюджета не хватило, поэтому могут возникать баги с высокой серьезностью и приоритетом.
+                    Но одно могу сказать точно: данный продукт прошел <strong class="text-success">smoke-тестирование</strong>, а значит не всё так уж и плохо!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Лабораторная работа 1</title>
+    <link href="lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <link href="lib/font-awesome/css/all.css" rel="stylesheet" />
+    <link href="css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark px-4">
+            <a class="navbar-brand" href="#">2025-611</a> 
+            <div class="navbar-nav">
+                <a class="nav-item nav-link active" href="#">Лб 1</a>
+                <a class="nav-item nav-link" href="#">Каталог</a>
+                <a class="nav-item nav-link" href="#">Администрирование</a>
+            </div>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="#" class="navbar-text" style="text-decoration: none; margin-right: 20px;">
+                    <span class="nav-color">00,0 руб</span>
+                    <i class="fas fa-shopping-cart nav-color"></i>
+                    <span class="nav-color">(0)</span>
+                </a>
+
+                <div class="dropdown nav-color">
+                    <div class="dropdown-toggle" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="images/avatar.jpg" width="30" alt="User" class="rounded" />
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+                        <div class="dropdown-item-text">
+                            <img src="images/avatar.jpg" width="50" alt="User" class="rounded" />
+                            user@mail.ru
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">Мои товары</a>
+                        <a class="dropdown-item" href="#">Log off</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-4">
+        <h1>Лабораторная работа 1</h1>
+
+        <h2 class="mt-4">Список</h2>
+        <ol type="A">
+            <li>элемент 1 списка</li>
+            <li>элемент 2 списка</li>
+        </ol>
+
+        <hr class="my-4" />
+
+        <h2>Форма</h2>
+
+        <form method="post" class="mt-3">
+            <div style="margin-left: 120px; margin-bottom: 15px;">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="chk1" id="chk1" value="on">
+                    <label class="form-check-label" for="chk1">Чек-бокс 1</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="chk2" id="chk2" value="on">
+                    <label class="form-check-label" for="chk2">Чек-бокс 2</label>
+                </div>
+            </div>
+
+         
+            <div style="margin-left: 120px; margin-bottom: 25px;">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio1" value="1">
+                    <label class="form-check-label" for="radio1">Радио-1</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio2" value="2">
+                    <label class="form-check-label" for="radio2">Радио-2</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="radio" id="radio3" value="3">
+                    <label class="form-check-label" for="radio3">Радио-3</label>
+                </div>
+            </div>
+
+            
+            <div class="d-flex mb-3" style="align-items: center;">
+                <label for="login" class="col-form-label" style="width: 120px;">Логин:</label>
+                <div class="flex-grow-1">
+                    <input type="text" class="form-control" id="login" name="login" placeholder="Введите имя">
+                </div>
+            </div>
+
+           
+            <div class="d-flex mb-4" style="align-items: center;">
+                <label for="password" class="col-form-label" style="width: 120px;">Пароль:</label>
+                <div class="flex-grow-1">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль">
+                </div>
+            </div>
+
+    
+            <div class="d-flex" style="align-items: center;">
+         
+                <div style="width: 120px;">
+                    <button type="submit" class="btn btn-info text-white" style="background-color: #17a2b8; border-color: #17a2b8;">Отправить</button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="fixed-bottom">
+        <div class="navbar navbar-dark navbar-expand-md bg-dark px-4">
+            <div class="navbar-nav ms-auto">
+                <a class="nav-item nav-link" href="http://www.facebook.com">
+                    <i class="fab fa-facebook-f fa-2x"></i>
+                </a>
+                <a class="nav-item nav-link" href="http://www.vk.com">
+                    <i class="fab fa-vk fa-2x"></i>
+                </a>
+                <a class="nav-item nav-link" href="http://www.twitter.com">
+                    <i class="fab fa-twitter fa-2x"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="lib/jquery/dist/jquery.js"></script>
+    <script src="lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

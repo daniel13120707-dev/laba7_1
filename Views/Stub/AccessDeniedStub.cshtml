@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Доступ ограничен";
+}
+
+<style>
+    .denied-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 60vh;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        animation: shake 0.8s ease-in-out;
+    }
+
+    .denied-title {
+        font-size: 3rem;
+        color: #dc3545;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .denied-text {
+        font-size: 1.5rem;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .btn-back {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: transform 0.2s;
+    }
+
+        .btn-back:hover {
+            transform: scale(1.05);
+            background-color: #0b5ed7;
+            color: white;
+        }
+
+    @@keyframes shake {
+        0% {
+            transform: translateX(0);
+        }
+
+        25% {
+            transform: translateX(-10px);
+        }
+
+        50% {
+            transform: translateX(10px);
+        }
+
+        75% {
+            transform: translateX(-10px);
+        }
+
+        100% {
+            transform: translateX(0);
+        }
+    }
+</style>
+
+<div class="denied-container">
+    <div style="font-size: 5rem;">🛑</div>
+    <div class="denied-title">Слышь, тебе сюда нельзя!</div>
+
+    <div class="denied-text">
+        В <span style="color: #dc3545; font-weight: bold;">@ViewData["Section"]</span> пока нельзя. Этот раздел еще в разработке. Доступ есть только у великого Даниэля (но это не точно).
+    </div>
+
+    <a asp-controller="Home" asp-action="Index" class="btn-back">Вернуться на главную</a>
+</div>

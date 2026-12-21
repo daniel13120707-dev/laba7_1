@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../laba7_1.DAL/laba7_1.DAL.csproj" />
+  <Project Path="laba7_1.csproj" />
+</Solution>

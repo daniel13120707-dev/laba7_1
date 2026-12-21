@@ -1,0 +1,35 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using laba7_1.DAL.Entities
+@inject SignInManager<ApplicationUser> signInManager
+
+@if (signInManager.IsSignedIn(User))
+{
+    <div class="dropdown nav-color">
+        <div class="dropdown-toggle" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <img src="~/images/avatar.jpg" width="30" alt="User" class="rounded" />
+        </div>
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+            <div class="dropdown-item-text">
+                <img src="~/images/avatar.jpg" width="50" alt="User" class="rounded" />
+                @User.Identity.Name
+            </div>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" asp-controller="Stub" asp-action="AccessDeniedStub" asp-route-section="Мои товары">Мои товары</a>
+
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnurl="@ViewContext.HttpContext.Request.Path">
+                <input type="submit" value="Log off" class="dropdown-item" />
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link nav-color" asp-area="Identity" asp-page="/Account/Login">Войти</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link nav-color" asp-area="Identity" asp-page="/Account/Register">Зарегистрироваться</a>
+        </li>
+    </ul>
+}
